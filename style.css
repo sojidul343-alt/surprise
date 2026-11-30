@@ -381,3 +381,34 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   transform: rotate(-45deg);
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- synced lyrics (top bar, left of the music button) ---------- */
+.lyrics {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  left: 50px;
+  right: 50px;              /* leaves room for the music button */
+  min-height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.lyrics.show { opacity: 1; }
+#lyricLine {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: .80rem;
+  line-height: 1.2;
+  color: var(--ink);
+  text-wrap: balance;
+  text-shadow: 0 1px 6px rgba(255, 246, 223, .9);
+}
+.lyrics .w { opacity: .35; transition: opacity .8s ease; }
+.lyrics .w.on { opacity: 1; }
