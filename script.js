@@ -8,12 +8,25 @@ const CONFIG = {
 
   // The birthday message. Each string is one paragraph.
   letter: [
-    "Happiest birthday my girl!🎂🥳",
-    "I pray you achieve all your dreams, stay happy, and keep smiling the way you do...",
-    "because that smile is my favorite thing🧡",
-    "Everyday is your day because you are the main character... and YOU KNOW IT😏",
-    "Let's share unlimited laughs, love, fights, and happiness 💙",
-    "Thank you for being my partner in every sense. HAPPY BIRTHDAY FARUUU🌷🫶"
+" Happiest Birthday to my girl, FARUUU! 🎂🥳🌷 ",
+
+" আজকের এই special day-টা তোমার জন্য endless happiness, beautiful memories আর অনেক সুন্দর মুহূর্ত নিয়ে আসুক। I pray that all your dreams come true and তুমি জীবনে যা কিছু চাও, সবকিছু অর্জন করতে পারো। 🧡 ",
+
+" আর হ্যাঁ, তোমার ওই beautiful smile-টা কখনো হারিয়ে যেতে দিও না, because honestly, it's one of my favorite things in this world. তোমাকে হাসিখুশি দেখলে somehow আমারও ভালো লাগে। 🫶 ",
+
+" Every day is your day because you're the main character, and YOU KNOW IT! 😏✨ আজকে কোনো tension না, just enjoy your day, eat lots of cake and make some unforgettable memories! ",
+
+" সামনে আরও অনেক হাসাহাসি, random conversations, silly fights, endless teasing আর crazy adventures বাকি আছে আমাদের। মাঝে মাঝে ঝগড়া হবে, একে অপরকে বিরক্ত করব, but that's what makes our bond special. 😂💙 ",
+
+" Thank you for being my partner in every sense. আমাদের ছোট ছোট moments, endless laughter আর crazy memories-গুলোর জন্য সত্যিই অনেক grateful. ",
+
+" I hope তোমার জীবনের নতুন chapter-টা ভালোবাসা, success, peace আর countless happiness-এ ভরে উঠুক। জীবনের প্রতিটা step-এ নিজের স্বপ্নের দিকে এগিয়ে যেও and never stop believing in yourself. 🌸 ",
+
+" Whatever happens, I hope আমাদের এই হাসি, পাগলামি আর সুন্দর memories-গুলো কখনো শেষ না হয়। সামনে আরও অনেক সুন্দর মুহূর্ত একসাথে তৈরি করতে চাই। 🫶 ",
+
+" Keep shining, keep growing, আর সবসময় এমনই crazy and adorable থেকো। NEVER STOP SMILING! 💗 ",
+
+" Once again, HAPPY BIRTHDAY, FARUUU! 🎂🌷 YOU DESERVE ALL THE HAPPINESS IN THE WORLD. LOVE YOU, YOU LITTLE TROUBLEMAKER! 🧡💙 "
   ],
 
   // Passcode (digits only). Example: day + month = "0101", or ddmmyy = "010100".
