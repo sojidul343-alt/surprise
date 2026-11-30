@@ -24,6 +24,25 @@ const CONFIG = {
   musicSrc: "music/song.mp3",
   musicVolume: 0.6,   // 0 (silent) to 1 (full)
 
+  // Synced lyrics, LRC format: [mm:ss.xx]line  (shown top-left, next to the music button)
+  lyricHold: 10,       // max seconds a line stays on screen before fading out
+  lyrics: `[00:00.00]Dandelion, into the wind you go
+[00:03.25]Won't you let my darling know?
+[00:06.35]Dandelion, into the wind you go
+[00:09.60]Won't you let my darling know that
+
+[00:15.60]I'm in a field of dandelions
+[00:19.04]Wishing on every one that you'll be mine, mine
+[00:28.13]And I see forever in your eyes
+[00:32.26]I feel okay when I see you smile, smile
+
+[00:41.51]Wishing on dandelions all of the time
+[00:44.90]Praying to God that one day you'll be mine
+[00:48.03]Wishing on dandelions all of the time, all of the time
+
+[00:55.74]I'm in a field of dandelions
+[00:59.18]Wishing on every one that you'll be mine, mine`,
+
   // Put your photos in the /images folder and list them here.
   // If a file is missing, a placeholder card is shown instead.
   photos: [
@@ -189,6 +208,56 @@ musicBtn.addEventListener("click", () => {
   musicBtn.classList.toggle("muted", bgm.muted);
   musicBtn.classList.toggle("playing", !bgm.muted);
 });
+
+/* ---------- synced lyrics ---------- */
+const lyricsBox = $("#lyrics");
+const lyricEl = $("#lyricLine");
+const LYRICS = CONFIG.lyrics.split("\n")
+  .map(l => l.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/))
+  .filter(Boolean)
+  .map(m => ({ t: +m[1] * 60 + parseFloat(m[2]), text: m[3].trim() }))
+  .filter(l => l.text);
+
+let curLine = -2, lyricShown = false, wordEls = [], wordAt = [], wordsOn = -1;
+
+function buildLine(i) {
+  curLine = i; wordsOn = -1; wordEls = []; wordAt = [];
+  lyricEl.textContent = "";
+  if (i < 0) return;
+  const words = LYRICS[i].text.split(/\s+/);
+  const total = words.reduce((n, w) => n + w.length, 0);
+  let cum = 0;
+  words.forEach((w, k) => {
+    const sp = document.createElement("span");
+    sp.className = "w"; sp.textContent = w;
+    lyricEl.appendChild(sp);
+    if (k < words.length - 1) lyricEl.appendChild(document.createTextNode(" "));
+    wordEls.push(sp); wordAt.push(cum / total);
+    cum += w.length;
+  });
+}
+
+function lyricTick() {
+  requestAnimationFrame(lyricTick);
+  if (bgm.paused || !LYRICS.length) return;
+  const t = bgm.currentTime;
+  let i = -1;
+  for (let k = 0; k < LYRICS.length; k++) { if (t >= LYRICS[k].t) i = k; else break; }
+  if (i !== curLine) buildLine(i);
+  let visible = false;
+  if (i >= 0) {
+    const L = LYRICS[i], next = LYRICS[i + 1];
+    const hold = Math.min(next ? next.t - L.t : Infinity, CONFIG.lyricHold);
+    visible = t - L.t <= hold;
+    // words light up one by one as the line is sung
+    const span = Math.min(hold, 4) * .85;
+    let on = 0;
+    while (on < wordAt.length && t - L.t >= span * wordAt[on]) on++;
+    if (on !== wordsOn) { wordsOn = on; wordEls.forEach((el, k) => el.classList.toggle("on", k < on)); }
+  }
+  if (visible !== lyricShown) { lyricShown = visible; lyricsBox.classList.toggle("show", visible); }
+}
+requestAnimationFrame(lyricTick);
 
 $("#heartBtn").addEventListener("click", async e => {
   startMusic(); // must run inside the click so the browser allows sound
