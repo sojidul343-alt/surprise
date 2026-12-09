@@ -61,9 +61,9 @@ const CONFIG = {
   photos: [
     { src: "images/1.jpg", caption: "Brithday Girl ♥" },
     { src: "images/2.jpg", caption: "Cuteness Overload✨" },
-    { src: "images/3.jpg", caption: "My favorite🎀" },
+    { src: "images/5.jpg", caption: "My favorite🎀" },
     { src: "images/4.jpg", caption: "Always laughing😍" },
-    { src: "images/5.jpg", caption: "Pretty🫶" },
+    { src: "images/3.jpg", caption: "Pretty🫶" },
     { src: "images/6.jpg", caption: "Forever🌷" }
   ]
 };
